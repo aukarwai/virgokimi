@@ -1010,7 +1010,7 @@ const SHEOL_STREAM_GUARDIAN = {
 
 function E(id) { return document.getElementById(id); }
 function fmtPx(p) { return (+p).toFixed(7); }
-function fmtPxDisplay(p) { return (+p).toFixed(8); }
+function fmtPxDisplay(p) { let s = (+p).toFixed(8); return s.replace(/0+$/,'').replace(/\.$/,''); }
 function setStatus(s) { if (E('connStatus')) E('connStatus').textContent = s; }
 function setSource(s) { liveSource = s; if (E('feedSource')) E('feedSource').textContent = s; }
 function minuteKey(t) { return Math.floor(t / 60000) * 60000; }
