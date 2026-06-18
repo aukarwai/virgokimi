@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>VIRGO | 1000PEPEUSDT</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: #141419;
+            --bg-card-hover: #1a1a22;
+            --border: #22222c;
+            --text: #e8e8f0;
+            --text-dim: #8888a0;
+            --text-muted: #555570;
+            --green: #00e5a0;
+            --green-dim: #00e5a033;
+            --red: #ff4d6d;
+            --red-dim: #ff4d6d33;
+            --accent: #7c5cff;
+            --accent-dim: #7c5cff33;
+            --yellow: #ffd166;
+            --yellow-dim: #ffd16633;
+            --cyan: #00d4ff;
+            --cyan-dim: #00d4ff33;
+            --pulse-green: 0 0 20px #00e5a040;
+            --pulse-red: 0 0 20px #ff4d6d40;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,15,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            padding-top: env(safe-area-inset-top, 12px);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.warning {
+            background: var(--yellow);
+            box-shadow: 0 0 8px var(--yellow);
+        }
+
+        .status-dot.danger {
+            background: var(--red);
+            box-shadow: 0 0 8px var(--red);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .connection-status {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .siphon-status {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Price Hero */
+        .price-hero {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .price-main {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .price-main.up { color: var(--green); text-shadow: var(--pulse-green); }
+        .price-main.down { color: var(--red); text-shadow: var(--pulse-red); }
+
+        .price-change {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .change-pill {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .change-pill.up {
+            background: var(--green-dim);
+            color: var(--green);
+        }
+
+        .change-pill.down {
+            background: var(--red-dim);
+            color: var(--red);
+        }
+
+        .tick-change {
+            font-size: 13px;
+            color: var(--text-dim);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .feed-source {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-value.up { color: var(--green); }
+        .stat-value.down { color: var(--red); }
+
+        /* Section */
+        .section {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+        }
+
+        .section-action {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Direction Bias */
+        .bias-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .bias-card {
+            flex: 1;
+            padding: 14px 10px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            transition: all 0.3s;
+        }
+
+        .bias-card.active-long {
+            background: var(--green-dim);
+            border-color: var(--green);
+            box-shadow: var(--pulse-green);
+        }
+
+        .bias-card.active-short {
+            background: var(--red-dim);
+            border-color: var(--red);
+            box-shadow: var(--pulse-red);
+        }
+
+        .bias-card.active-neutral {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+        }
+
+        .bias-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .bias-value {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .bias-card.active-long .bias-value { color: var(--green); }
+        .bias-card.active-short .bias-value { color: var(--red); }
+        .bias-card.active-neutral .bias-value { color: var(--accent); }
+
+        /* State Indicators */
+        .state-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .state-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .state-card.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+        }
+
+        .state-card.active-green::before { background: var(--green); }
+        .state-card.active-red::before { background: var(--red); }
+        .state-card.active-yellow::before { background: var(--yellow); }
+
+        .state-name {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+
+        .state-status {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .state-detail {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Mini Chart */
+        .chart-container {
+            height: 160px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #miniChart {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Triggers Log */
+        .triggers-list {
+            max-height: 300px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .trigger-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .trigger-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .trigger-icon.long { background: var(--green-dim); color: var(--green); }
+        .trigger-icon.short { background: var(--red-dim); color: var(--red); }
+        .trigger-icon.state { background: var(--accent-dim); color: var(--accent); }
+        .trigger-icon.target { background: var(--yellow-dim); color: var(--yellow); }
+
+        .trigger-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .trigger-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .trigger-meta {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .trigger-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Tab Bar */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10,10,15,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .tab-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 6px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .tab-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding-bottom: 80px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Targets Page */
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .target-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .target-card:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .target-card.hit {
+            border-color: var(--green);
+            background: var(--green-dim);
+        }
+
+        .target-amount {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .target-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .target-prob {
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .target-prob.up { color: var(--green); }
+        .target-prob.down { color: var(--red); }
+
+        /* Memory Page */
+        .memory-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .memory-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .memory-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .memory-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Settings */
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setting-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .setting-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Toggle */
+        .toggle {
+            width: 50px;
+            height: 28px;
+            background: var(--border);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+
+        .toggle.on {
+            background: var(--accent);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .toggle.on::after {
+            transform: translateX(22px);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toast notification */
+        .toast-container {
+            position: fixed;
+            top: 60px;
+            left: 16px;
+            right: 16px;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            backdrop-filter: blur(20px);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 4.6s forwards;
+            pointer-events: auto;
+        }
+
+        .toast.success { border-color: var(--green); color: var(--green); }
+        .toast.warning { border-color: var(--yellow); color: var(--yellow); }
+        .toast.error { border-color: var(--red); color: var(--red); }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes toastOut {
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">VIRGO</div>
+            <div class="status-badge">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">LIVE</span>
+            </div>
+        </div>
+        <div class="connection-status">
+            <span id="connStatus">Initializing feed layer...</span>
+            <span class="siphon-status" id="siphonStatus">siphon --</span>
+        </div>
+    </div>
+
+    <!-- Price Hero -->
+    <div class="price-hero" id="priceHero">
+        <div class="price-main" id="priceMain">--.--------</div>
+        <div class="price-change">
+            <span class="change-pill" id="changePill">--.--%</span>
+            <span class="tick-change" id="tickChange">--</span>
+        </div>
+        <div class="feed-source" id="feedSource">--</div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">24H High</div>
+            <div class="stat-value" id="high24">--</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">24H Low</div>
+            <div class="stat-value" id="low24">--</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Volume</div>
+            <div class="stat-value" id="volume24">--</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Candles</div>
+            <div class="stat-value" id="candleCountDisplay">0</div>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <div class="page active" id="pageMain">
+        <!-- Direction Bias -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Direction Bias</span>
+                <span class="section-action" id="biasConfidence">--%</span>
+            </div>
+            <div class="bias-container">
+                <div class="bias-card" id="biasLong">
+                    <div class="bias-label">LONG</div>
+                    <div class="bias-value" id="longScore">0</div>
+                </div>
+                <div class="bias-card" id="biasNeutral">
+                    <div class="bias-label">NEUTRAL</div>
+                    <div class="bias-value" id="neutralScore">0</div>
+                </div>
+                <div class="bias-card" id="biasShort">
+                    <div class="bias-label">SHORT</div>
+                    <div class="bias-value" id="shortScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- State Indicators -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">State Indicators</span>
+                <span class="section-action">Real-time</span>
+            </div>
+            <div class="state-grid">
+                <div class="state-card" id="statePre">
+                    <div class="state-name">Pre-Formation</div>
+                    <div class="state-status" id="preStatus">Scanning...</div>
+                    <div class="state-detail" id="preDetail">--</div>
+                </div>
+                <div class="state-card" id="stateForm">
+                    <div class="state-name">Formation</div>
+                    <div class="state-status" id="formStatus">Scanning...</div>
+                    <div class="state-detail" id="formDetail">--</div>
+                </div>
+                <div class="state-card" id="stateActual">
+                    <div class="state-name">Actual State</div>
+                    <div class="state-status" id="actualStatus">Scanning...</div>
+                    <div class="state-detail" id="actualDetail">--</div>
+                </div>
+                <div class="state-card" id="stateResidual">
+                    <div class="state-name">Residual</div>
+                    <div class="state-status" id="residualStatus">Scanning...</div>
+                    <div class="state-detail" id="residualDetail">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Chart -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Price Action (1m live)</span>
+                <span class="section-action" id="candleCountLabel">0 candles</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="miniChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Triggers -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Trigger Log</span>
+                <span class="section-action" onclick="clearTriggers()">Clear</span>
+            </div>
+            <div class="triggers-list" id="triggersList">
+                <div class="trigger-item">
+                    <div class="trigger-icon state">V</div>
+                    <div class="trigger-content">
+                        <div class="trigger-title">VIRGO Initialized</div>
+                        <div class="trigger-meta">HADES feed layer loaded</div>
+                    </div>
+                    <div class="trigger-time" id="initTime">--:--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Targets Page -->
+    <div class="page" id="pageTargets">
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Percentage Targets</span>
+                <span class="section-action">13-candle horizon</span>
+            </div>
+            <div class="target-grid">
+                <div class="target-card" id="t1pct">
+                    <div class="target-amount">1%</div>
+                    <div class="target-label">Target</div>
+                    <div class="target-prob" id="prob1pct">--%</div>
+                </div>
+                <div class="target-card" id="t2pct">
+                    <div class="target-amount">2%</div>
+                    <div class="target-label">Target</div>
+                    <div class="target-prob" id="prob2pct">--%</div>
+                </div>
+                <div class="target-card" id="t3pct">
+                    <div class="target-amount">3%</div>
+                    <div class="target-label">Target</div>
+                    <div class="target-prob" id="prob3pct">--%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Points Targets</span>
+                <span class="section-action">21-candle horizon</span>
+            </div>
+            <div class="target-grid">
+                <div class="target-card" id="t350pt">
+                    <div class="target-amount">350</div>
+                    <div class="target-label">Points</div>
+                    <div class="target-prob" id="prob350pt">--%</div>
+                </div>
+                <div class="target-card" id="t500pt">
+                    <div class="target-amount">500</div>
+                    <div class="target-label">Points</div>
+                    <div class="target-prob" id="prob500pt">--%</div>
+                </div>
+                <div class="target-card" id="t700pt">
+                    <div class="target-amount">700</div>
+                    <div class="target-label">Points</div>
+                    <div class="target-prob" id="prob700pt">--%</div>
+                </div>
+                <div class="target-card" id="t900pt">
+                    <div class="target-amount">900</div>
+                    <div class="target-label">Points</div>
+                    <div class="target-prob" id="prob900pt">--%</div>
+                </div>
+                <div class="target-card" id="t1000pt">
+                    <div class="target-amount">1000</div>
+                    <div class="target-label">Points</div>
+                    <div class="target-prob" id="prob1000pt">--%</div>
+                </div>
+                <div class="target-card" id="t1500pt">
+                    <div class="target-amount">1500</div>
+                    <div class="target-label">ULTIMATE</div>
+                    <div class="target-prob" id="prob1500pt">--%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Page -->
+    <div class="page" id="pageMemory">
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Candle Memory</span>
+                <span class="section-action" id="memStatus">Active</span>
+            </div>
+            <div class="memory-stats">
+                <div class="memory-card">
+                    <div class="memory-number" id="memCandles">0</div>
+                    <div class="memory-label">Candles Stored</div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-number" id="memTriggers">0</div>
+                    <div class="memory-label">Triggers Fired</div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-number" id="memLongs">0</div>
+                    <div class="memory-label">Long Signals</div>
+                </div>
+                <div class="memory-card">
+                    <div class="memory-number" id="memShorts">0</div>
+                    <div class="memory-label">Short Signals</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Full Trigger History</span>
+                <span class="section-action" onclick="exportTriggers()">Export</span>
+            </div>
+            <div class="triggers-list" id="fullTriggerLog" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div class="page" id="pageSettings">
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Stream Settings</span>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Auto Refresh</div>
+                    <div class="setting-desc">Continuous live feed sync</div>
+                </div>
+                <div class="toggle on" id="toggleAuto" onclick="toggleSetting(this, 'autoRefresh')"></div>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Background Sync</div>
+                    <div class="setting-desc">HADES wake-on-foreground resync</div>
+                </div>
+                <div class="toggle on" id="toggleBg" onclick="toggleSetting(this, 'backgroundSync')"></div>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Sound Alerts</div>
+                    <div class="setting-desc">Audio on new triggers</div>
+                </div>
+                <div class="toggle" id="toggleSound" onclick="toggleSetting(this, 'soundAlerts')"></div>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Vibration</div>
+                    <div class="setting-desc">Haptic on signals</div>
+                </div>
+                <div class="toggle on" id="toggleVib" onclick="toggleSetting(this, 'vibration')"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <span class="section-title">Engine Parameters</span>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Anchor Timeframe</div>
+                    <div class="setting-desc">Primary analysis TF</div>
+                </div>
+                <span style="color: var(--accent); font-weight: 700; font-size: 14px;">58m</span>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Timezone</div>
+                    <div class="setting-desc">MYT Kuala Lumpur</div>
+                </div>
+                <span style="color: var(--text-dim); font-size: 14px;">UTC+8</span>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Instrument</div>
+                    <div class="setting-desc">Binance Perpetual</div>
+                </div>
+                <span style="color: var(--text-dim); font-size: 14px;">1000PEPEUSDT</span>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">Feed Layer</div>
+                    <div class="setting-desc">HADES vMaster extracted</div>
+                </div>
+                <span style="color: var(--text-dim); font-size: 14px;">SHEOL V282</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('main', this)">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Dashboard
+        </button>
+        <button class="tab-btn" onclick="switchTab('targets', this)">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Targets
+        </button>
+        <button class="tab-btn" onclick="switchTab('memory', this)">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Memory
+        </button>
+        <button class="tab-btn" onclick="switchTab('settings', this)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+        </button>
+    </div>
+
+    <script>
+// ============================================================
+// HADES LIVE FEED LAYER
+// Extracted from SHEOL V282 (BingX ws -> Binance ws -> REST pulse)
+// Flow siphon from Taker_Ratio.html (BingX @trade)
+// ============================================================
+
+let priceStream = [], candleMap = new Map(), candles = [], wsA = null, wsB = null;
+let bingxTries = 0, binanceTries = 0, lastLive = 0, liveSource = '--';
+let lastPrice24h = { price: 0, change: 0, changeVal: 0, high: 0, low: 0, volume: 0 };
+
+const SHEOL_STREAM_GUARDIAN = {
+    pulseTimer: null, watchdogTimer: null, heartbeatTimer: null,
+    lastRescue: 0, rescueCount: 0, lastError: 'NONE', lastRoute: 'BOOT',
+    lastMessageAt: 0, autoReconnect: true
+};
+
+function E(id) { return document.getElementById(id); }
+function fmtPx(p) { return (+p).toFixed(7); }
+function fmtPxDisplay(p) { return (+p).toFixed(8); }
+function setStatus(s) { if (E('connStatus')) E('connStatus').textContent = s; }
+function setSource(s) { liveSource = s; if (E('feedSource')) E('feedSource').textContent = s; }
+function minuteKey(t) { return Math.floor(t / 60000) * 60000; }
+
+function updateCurrentCandle(px, t = Date.now()) {
+    let k = minuteKey(t);
+    let c = candleMap.get(k);
+    if (!c) {
+        c = { t: k, o: px, h: px, l: px, c: px, v: 0, n: 0, tb: 0, source: 'live' };
+        candleMap.set(k, c);
+        candles.push(c);
+        if (candles.length > 5000) { let old = candles.shift(); candleMap.delete(old.t); }
+    } else {
+        c.h = Math.max(c.h, px); c.l = Math.min(c.l, px); c.c = px; c.source = 'live';
+    }
+}
+
+function rebuildCandlesFromKlines(data) {
+    candleMap.clear(); candles = []; priceStream = [];
+    for (const c of data) {
+        let t = +c[0], o = +c[1], h = +c[2], l = +c[3], cl = +c[4];
+        if (!(cl > 0)) continue;
+        let k = minuteKey(t);
+        let obj = { t: k, o, h, l, c: cl, v: +c[5], n: +c[8], tb: +c[9], source: 'bootstrap' };
+        candleMap.set(k, obj); candles.push(obj);
+        priceStream.push({ t: k + 59000, px: cl });
+    }
+    candles.sort((a, b) => a.t - b.t);
+    priceStream = priceStream.slice(-2000);
+}
+
+function pushPrice(px, hi, lo, vol) {
+    px = parseFloat(px);
+    if (!(px > 0)) return;
+    lastLive = Date.now();
+    priceStream.push({ t: lastLive, px });
+    if (priceStream.length > 3000) priceStream.shift();
+    updateCurrentCandle(px, lastLive);
+
+    // Update VIRGO UI
+    E('priceMain').textContent = fmtPxDisplay(px);
+    if (hi && lo) {
+        E('high24').textContent = fmtPxDisplay(hi);
+        E('low24').textContent = fmtPxDisplay(lo);
+    }
+    // Trigger VIRGO analysis
+    VIRGO.onPriceTick(px);
+}
+
+async function gunzip(ab) {
+    if (typeof ab === 'string') return ab;
+    try { if (window.DecompressionStream) { let s = new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip')); return new TextDecoder().decode(await new Response(s).arrayBuffer()); } } catch (e) { }
+    try { if (window.pako) return pako.inflate(new Uint8Array(ab), { to: 'string' }); } catch (e) { }
+    try { if (window.pako) return pako.ungzip(new Uint8Array(ab), { to: 'string' }); } catch (e) { }
+    return null;
+}
+
+function closeSockets() {
+    try { if (SHEOL_STREAM_GUARDIAN.heartbeatTimer) clearInterval(SHEOL_STREAM_GUARDIAN.heartbeatTimer); } catch (e) { }
+    try { if (wsA) { wsA.onclose = null; wsA.onerror = null; wsA.onmessage = null; wsA.close(); } } catch (e) { }
+    try { if (wsB) { wsB.onclose = null; wsB.onerror = null; wsB.onmessage = null; wsB.close(); } } catch (e) { }
+    wsA = null; wsB = null;
+}
+
+function sheolSocketState(ws) {
+    return !ws ? 'NONE' : ws.readyState === 0 ? 'CONNECTING' : ws.readyState === 1 ? 'OPEN' : ws.readyState === 2 ? 'CLOSING' : 'CLOSED';
+}
+
+function sheolStreamError(msg) { SHEOL_STREAM_GUARDIAN.lastError = String(msg || 'NONE').slice(0, 120); }
+function sheolMarkRoute(route) { SHEOL_STREAM_GUARDIAN.lastRoute = route; SHEOL_STREAM_GUARDIAN.lastMessageAt = Date.now(); }
+
+function startSheolHeartbeat(ws, label) {
+    try { if (SHEOL_STREAM_GUARDIAN.heartbeatTimer) clearInterval(SHEOL_STREAM_GUARDIAN.heartbeatTimer); } catch (e) { }
+    SHEOL_STREAM_GUARDIAN.heartbeatTimer = setInterval(() => {
+        const age = Date.now() - (lastLive || SHEOL_STREAM_GUARDIAN.lastMessageAt || 0);
+        if (ws && ws.readyState === 1 && label === 'BingX') { try { ws.send('Ping'); } catch (e) { sheolStreamError('heartbeat ping failed: ' + e.message); } }
+        if (age > 18000 && SHEOL_STREAM_GUARDIAN.autoReconnect) {
+            sheolStreamError(label + ' silent ' + Math.round(age / 1000) + 's');
+            sheolStreamGuardianRescue('heartbeat silent');
+        }
+    }, 6000);
+}
+
+async function sheolRestPulse() {
+    try {
+        SHEOL_STREAM_GUARDIAN.lastRoute = 'REST_PULSE';
+        let r = await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=1000PEPEUSDT', { cache: 'no-store' });
+        let m = await r.json();
+        let c = m.lastPrice || m.close || m.price;
+        let h = m.highPrice, l = m.lowPrice, v = m.quoteVolume || m.volume;
+        let p = m.priceChangePercent || ((m.priceChange / (c - m.priceChange)) * 100);
+        if (c) {
+            setSource('Binance REST pulse');
+            setStatus('live - Binance REST pulse');
+            lastPrice24h = { price: +c, change: +p, changeVal: +(m.priceChange || 0), high: +h, low: +l, volume: +v };
+            pushPrice(c, h, l, v);
+            // Update 24h stats
+            VIRGO.update24hStats(lastPrice24h);
+            sheolStreamError('NONE');
+            return true;
+        }
+        sheolStreamError('REST pulse returned no price');
+    } catch (e) { sheolStreamError('REST pulse failed: ' + e.message); }
+    return false;
+}
+
+function startSheolRestPulse() {
+    if (SHEOL_STREAM_GUARDIAN.pulseTimer) clearInterval(SHEOL_STREAM_GUARDIAN.pulseTimer);
+    SHEOL_STREAM_GUARDIAN.pulseTimer = setInterval(() => {
+        const age = Date.now() - (lastLive || 0);
+        if (!lastLive || age > 12000 || sheolSocketState(wsA) !== 'OPEN') sheolRestPulse();
+    }, 12000);
+}
+
+function sheolStreamGuardianRescue(reason) {
+    const now = Date.now();
+    if (now - (SHEOL_STREAM_GUARDIAN.lastRescue || 0) < 5000) return;
+    SHEOL_STREAM_GUARDIAN.lastRescue = now;
+    SHEOL_STREAM_GUARDIAN.rescueCount++;
+    setStatus('guardian rescue - ' + reason);
+    document.getElementById('statusDot').className = 'status-dot warning';
+    document.getElementById('statusText').textContent = 'RESCUE';
+    sheolRestPulse();
+    bingxTries = 0;
+    binanceTries = 0;
+    closeSockets();
+    setTimeout(() => connectBingX(), 600);
+}
+
+function startSheolStreamWatchdog() {
+    if (SHEOL_STREAM_GUARDIAN.watchdogTimer) clearInterval(SHEOL_STREAM_GUARDIAN.watchdogTimer);
+    SHEOL_STREAM_GUARDIAN.watchdogTimer = setInterval(() => {
+        const age = Date.now() - (lastLive || 0);
+        if (!lastLive) return;
+        if (age > 15000) { setStatus('guardian sees stale feed ' + Math.round(age / 1000) + 's - pulse checking'); sheolRestPulse(); }
+        if (age > 30000) { sheolStreamGuardianRescue('stale ' + Math.round(age / 1000) + 's'); }
+    }, 4000);
+}
+
+function connectBinance() {
+    if (binanceTries >= 8) { setStatus('price unavailable - both feeds blocked'); return; }
+    binanceTries++;
+    let ws;
+    try { ws = new WebSocket('wss://fstream.binance.com/ws/1000pepeusdt@ticker'); wsB = ws; } catch (e) { setStatus('binance blocked'); return; }
+    setSource('Binance fallback');
+    setStatus('connecting Binance fallback...');
+    sheolMarkRoute('BINANCE_WS_CONNECTING');
+    let timeout = setTimeout(() => { try { ws.close(); } catch (e) { } }, 9000);
+    ws.onmessage = function (ev) {
+        let m;
+        try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (m && m.c) {
+            clearTimeout(timeout);
+            sheolMarkRoute('BINANCE_WS');
+            setStatus('live - Binance fallback');
+            setSource('Binance');
+            document.getElementById('statusDot').className = 'status-dot';
+            document.getElementById('statusText').textContent = 'LIVE';
+            sheolStreamError('NONE');
+            lastPrice24h = {
+                price: +m.c, change: +m.P, changeVal: +m.p,
+                high: +m.h, low: +m.l, volume: +m.q
+            };
+            pushPrice(m.c, m.h, m.l, m.q);
+            VIRGO.update24hStats(lastPrice24h);
+        }
+    };
+    ws.onclose = function () { clearTimeout(timeout); if (Date.now() - lastLive > 10000) setTimeout(connectBinance, 1800); };
+    ws.onerror = function () { sheolStreamError('Binance WS error'); try { ws.close(); } catch (e) { } };
+}
+
+function connectBingX() {
+    if (bingxTries >= 4) { connectBinance(); return; }
+    bingxTries++;
+    let ws;
+    try { ws = new WebSocket('wss://open-api-swap.bingx.com/swap-market'); wsA = ws; ws.binaryType = 'arraybuffer'; } catch (e) { connectBinance(); return; }
+    setSource('BingX');
+    setStatus('connecting BingX...');
+    sheolMarkRoute('BINGX_WS_CONNECTING');
+    let timeout = setTimeout(() => { try { ws.close(); } catch (e) { } }, 9000);
+    ws.onopen = function () {
+        sheolMarkRoute('BINGX_WS_OPEN');
+        startSheolHeartbeat(ws, 'BingX');
+        try { ws.send(JSON.stringify({ id: 'virgo-' + Date.now(), reqType: 'sub', dataType: '1000PEPE-USDT@ticker' })); } catch (e) { sheolStreamError('BingX subscribe failed: ' + e.message); }
+    };
+    ws.onmessage = async function (ev) {
+        let txt = await gunzip(ev.data);
+        if (txt === null) return;
+        if (txt === 'Ping') { try { ws.send('Pong'); } catch (e) { } return; }
+        let m;
+        try { m = JSON.parse(txt); } catch (e) { return; }
+        if (m && m.ping) { try { ws.send(JSON.stringify({ pong: m.ping })); } catch (e) { } return; }
+        if (m && m.data) {
+            let d = m.data, c = d.c || d.lastPrice || d.close || d.p;
+            let h = d.h || d.highPrice, l = d.l || d.lowPrice, v = d.q || d.v || 0;
+            if (c) {
+                clearTimeout(timeout);
+                sheolMarkRoute('BINGX_WS');
+                setStatus('live - BingX');
+                setSource('BingX');
+                document.getElementById('statusDot').className = 'status-dot';
+                document.getElementById('statusText').textContent = 'LIVE';
+                sheolStreamError('NONE');
+                lastPrice24h = {
+                    price: +c, change: +(d.P || 0), changeVal: +(d.p || 0),
+                    high: +h, low: +l, volume: +v
+                };
+                pushPrice(c, h, l, v);
+                VIRGO.update24hStats(lastPrice24h);
+            }
+        }
+    };
+    ws.onclose = function () { clearTimeout(timeout); if (Date.now() - lastLive > 10000) setTimeout(connectBingX, 1600); };
+    ws.onerror = function () { sheolStreamError('BingX WS error'); try { ws.close(); } catch (e) { } };
+}
+
+async function bootstrapHistory() {
+    try {
+        setStatus('loading Binance 1m bootstrap...');
+        let r = await fetch('https://fapi.binance.com/fapi/v1/klines?symbol=1000PEPEUSDT&interval=1m&limit=900');
+        let data = await r.json();
+        if (Array.isArray(data)) {
+            rebuildCandlesFromKlines(data);
+            if (candles.length) {
+                let last = candles[candles.length - 1];
+                E('priceMain').textContent = fmtPxDisplay(last.c);
+                setStatus('bootstrap loaded - opening live feed');
+                VIRGO.showToast('Bootstrap loaded: ' + candles.length + ' bars', 'success');
+            }
+        }
+    } catch (e) { setStatus('bootstrap failed - opening live feed'); }
+}
+
+function sync() {
+    bingxTries = 0; binanceTries = 0; lastLive = 0;
+    closeSockets();
+    setStatus('syncing...');
+    bootstrapHistory().finally(() => {
+        connectBingX();
+        startSheolRestPulse();
+        startSheolStreamWatchdog();
+    });
+}
+
+/* ===================== FLOW SIPHON (HADES) ===================== */
+const SIPH = { ws: null, buckets: new Map(), lastTradeAt: 0, calV: [], calN: [], ratioV: 1, ratioN: 1, tries: 0 };
+
+function siphBucket(k) {
+    let b = SIPH.buckets.get(k);
+    if (!b) {
+        b = { v: 0, n: 0, tb: 0 };
+        SIPH.buckets.set(k, b);
+        for (const kk of SIPH.buckets.keys()) if (k - kk > 15 * 60000) SIPH.buckets.delete(kk);
+    }
+    return b;
+}
+
+function connectSiphon() {
+    let ws;
+    try { ws = new WebSocket('wss://open-api-swap.bingx.com/swap-market'); SIPH.ws = ws; ws.binaryType = 'arraybuffer'; } catch (e) { return; }
+    ws.onopen = function () {
+        SIPH.tries = 0;
+        try { ws.send(JSON.stringify({ id: 'virgo-siphon-' + Date.now(), reqType: 'sub', dataType: '1000PEPE-USDT@trade' })); } catch (e) { }
+    };
+    ws.onmessage = async function (ev) {
+        let txt = (typeof ev.data === 'string') ? ev.data : await gunzip(ev.data);
+        if (txt === null) return;
+        if (txt === 'Ping' || (txt.includes && txt.includes('Ping'))) { try { ws.send(txt.replace('Ping', 'Pong')); } catch (e) { } return; }
+        let m;
+        try { m = JSON.parse(txt); } catch (e) { return; }
+        if (m && m.ping) { try { ws.send(JSON.stringify({ pong: m.ping })); } catch (e) { } return; }
+        if (m && m.data && m.data.length > 0) {
+            const now = Date.now(); SIPH.lastTradeAt = now;
+            for (const tr of m.data) {
+                const q = parseFloat(tr.q); if (!(q > 0)) continue;
+                const tt = +tr.T || +tr.t || now;
+                const b = siphBucket(minuteKey(tt));
+                b.v += q; b.n += 1; if (!tr.m) b.tb += q;
+            }
+        }
+    };
+    ws.onclose = function () { SIPH.tries++; setTimeout(connectSiphon, Math.min(15000, 1500 * SIPH.tries)); };
+    ws.onerror = function () { try { ws.close(); } catch (e) { } };
+}
+
+// Siphon status display
+setInterval(() => {
+    const fresh = Date.now() - SIPH.lastTradeAt < 20000;
+    const b = SIPH.buckets.get(minuteKey(Date.now()));
+    E('siphonStatus').textContent = fresh ? ('siphon ok ' + (b ? b.n : 0) + ' tr' + (SIPH.calV.length ? '' : ' - uncal')) : 'siphon --';
+}, 5000);
+
+/* ===================== WAKE-ON-FOREGROUND (HADES) ===================== */
+function virgoWake(why) {
+    const age = Date.now() - (lastLive || 0);
+    setStatus('resyncing on ' + why + '...');
+    if (age > 8000 || sheolSocketState(wsA) !== 'OPEN') {
+        sheolRestPulse();
+        bingxTries = 0; binanceTries = 0; closeSockets();
+        setTimeout(() => connectBingX(), 300);
+    }
+    if (Date.now() - SIPH.lastTradeAt > 8000) {
+        try { if (SIPH.ws) { SIPH.ws.onclose = null; SIPH.ws.close(); } } catch (e) { }
+        SIPH.ws = null; SIPH.tries = 0; connectSiphon();
+    }
+}
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) virgoWake('return'); });
+window.addEventListener('focus', () => virgoWake('focus'));
+window.addEventListener('pageshow', e => { if (e.persisted) virgoWake('restore'); });
+window.addEventListener('online', () => virgoWake('network'));
+window.addEventListener('offline', () => setStatus('offline - waiting for network'));
+
+
+// ============================================================
+// VIRGO ENGINE - Hyper Precision Predictive Modelling
+// ============================================================
+
+const VIRGO = {
+    candles: [],
+    triggers: [],
+    lastPrice: 0,
+    lastChangePct: 0,
+    settings: {
+        autoRefresh: true,
+        backgroundSync: true,
+        soundAlerts: false,
+        vibration: true
+    },
+    stats: { longSignals: 0, shortSignals: 0, totalTriggers: 0 },
+    lastBiasTrigger: false,
+    preTriggered: false,
+
+    init() {
+        this.loadSettings();
+        this.renderInitTime();
+        sync();
+        connectSiphon();
+        if ('Notification' in window) Notification.requestPermission();
+    },
+
+    // Called by HADES feed layer on each price tick
+    onPriceTick(px) {
+        this.lastPrice = px;
+        // Build candles from HADES candleMap
+        this.candles = candles.map(c => ({
+            time: new Date(c.t).toISOString(),
+            price: c.c,
+            ts: c.t
+        }));
+        if (this.candles.length > 500) {
+            this.candles = this.candles.slice(-500);
+        }
+        document.getElementById('candleCountDisplay').textContent = this.candles.length;
+        document.getElementById('candleCountLabel').textContent = this.candles.length + ' candles';
+        document.getElementById('memCandles').textContent = this.candles.length;
+        this.drawChart();
+        this.analyze();
+    },
+
+    // Called by HADES when 24h stats arrive
+    update24hStats(d) {
+        this.lastChangePct = d.change;
+        // Update price display with 24h change
+        const priceEl = document.getElementById('priceMain');
+        const pillEl = document.getElementById('changePill');
+        const tickEl = document.getElementById('tickChange');
+
+        priceEl.textContent = fmtPxDisplay(d.price);
+        priceEl.className = 'price-main ' + (d.change >= 0 ? 'up' : 'down');
+
+        pillEl.textContent = (d.change >= 0 ? '+' : '') + d.change.toFixed(2) + '%';
+        pillEl.className = 'change-pill ' + (d.change >= 0 ? 'up' : 'down');
+
+        const pts = d.changeVal * 100000;
+        tickEl.textContent = (pts >= 0 ? '+' : '') + pts.toFixed(1) + ' pts';
+
+        // Stats
+        document.getElementById('high24').textContent = fmtPxDisplay(d.high);
+        document.getElementById('low24').textContent = fmtPxDisplay(d.low);
+        document.getElementById('volume24').textContent = this.formatVol(d.volume);
+    },
+
+    formatVol(v) {
+        if (!v) return '--';
+        if (v > 1e9) return (v / 1e9).toFixed(2) + 'B';
+        if (v > 1e6) return (v / 1e6).toFixed(1) + 'M';
+        if (v > 1e3) return (v / 1e3).toFixed(0) + 'K';
+        return v.toFixed(0);
+    },
+
+    analyze() {
+        if (this.candles.length < 20) return;
+        const prices = this.candles.map(c => c.price);
+        const analysis = this.computeFeatures(prices);
+        this.updateDirectionBias(analysis);
+        this.updateStateIndicators(analysis);
+        this.updateTargets(analysis);
+    },
+
+    computeFeatures(prices) {
+        const n = prices.length;
+        const last = prices[n - 1];
+
+        const returns = [];
+        for (let i = 1; i < n; i++) returns.push((prices[i] - prices[i - 1]) / prices[i - 1]);
+
+        const ema = (period) => {
+            const k = 2 / (period + 1);
+            let e = prices[0];
+            const emas = [e];
+            for (let i = 1; i < n; i++) { e = prices[i] * k + e * (1 - k); emas.push(e); }
+            return emas;
+        };
+
+        const ema8 = ema(8), ema21 = ema(21), ema34 = ema(34);
+
+        // RSI
+        const rsiPeriod = 14;
+        let gains = 0, losses = 0;
+        for (let i = n - rsiPeriod; i < n; i++) {
+            const chg = prices[i] - prices[i - 1];
+            if (chg > 0) gains += chg; else losses += -chg;
+        }
+        const avgGain = gains / rsiPeriod, avgLoss = losses / rsiPeriod;
+        const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
+        const rsi = 100 - (100 / (1 + rs));
+
+        // MACD
+        const ema12 = ema(12), ema26 = ema(26);
+        const macdLine = ema12[ema12.length - 1] - ema26[ema26.length - 1];
+
+        // Volatility
+        const vol14 = Math.sqrt(returns.slice(-14).reduce((s, r) => s + r * r, 0) / 14);
+        const vol50 = Math.sqrt(returns.reduce((s, r) => s + r * r, 0) / returns.length);
+
+        // BB position
+        const sma20 = prices.slice(-20).reduce((a, b) => a + b, 0) / 20;
+        const std20 = Math.sqrt(prices.slice(-20).reduce((s, p) => s + (p - sma20) ** 2, 0) / 20);
+        const bbPos = std20 === 0 ? 0.5 : (last - (sma20 - 2 * std20)) / (4 * std20);
+
+        // ATR
+        const atr = prices.slice(-14).reduce((s, p, i, arr) => {
+            if (i === 0) return 0;
+            return s + Math.abs(p - arr[i - 1]);
+        }, 0) / 14;
+
+        // OBV proxy
+        let obv = 0;
+        for (let i = 1; i < n; i++) obv += prices[i] > prices[i - 1] ? 1 : prices[i] < prices[i - 1] ? -1 : 0;
+
+        // Momentum
+        const roc5 = (last - prices[Math.max(0, n - 5)]) / prices[Math.max(0, n - 5)] * 100;
+        const roc13 = (last - prices[Math.max(0, n - 13)]) / prices[Math.max(0, n - 13)] * 100;
+
+        return {
+            price: last, ema8: ema8[ema8.length - 1], ema21: ema21[ema21.length - 1], ema34: ema34[ema34.length - 1],
+            rsi, macd: macdLine, vol14, vol50, bbPos: Math.max(0, Math.min(1, bbPos)),
+            atr, obv, roc5, roc13, returns: returns[returns.length - 1] * 100
+        };
+    },
+
+    updateDirectionBias(a) {
+        let longScore = 0, shortScore = 0;
+        if (a.macd > 0) longScore += 20; else shortScore += 20;
+        if (a.price > a.ema21) longScore += 15; else shortScore += 15;
+        if (a.ema8 > a.ema21 && a.ema21 > a.ema34) longScore += 10;
+        if (a.ema8 < a.ema21 && a.ema21 < a.ema34) shortScore += 10;
+        if (a.rsi < 60) longScore += 10; if (a.rsi > 40) shortScore += 10;
+        if (a.rsi < 35) longScore += 10; if (a.rsi > 65) shortScore += 10;
+        if (a.bbPos < 0.7) longScore += 10; if (a.bbPos > 0.3) shortScore += 10;
+        if (a.bbPos < 0.3) longScore += 10; if (a.bbPos > 0.7) shortScore += 10;
+        if (a.roc5 > 0) longScore += 10; else shortScore += 10;
+        if (a.roc13 > 0) longScore += 5; else shortScore += 5;
+        if (a.obv > 0) longScore += 5; else shortScore += 5;
+
+        const total = longScore + shortScore;
+        const neutralScore = Math.max(0, 100 - longScore - shortScore);
+        const norm = total > 0 ? 100 / (total + neutralScore) : 0;
+        const l = Math.round(longScore * norm) || 0;
+        const s = Math.round(shortScore * norm) || 0;
+        const neut = 100 - l - s;
+
+        document.getElementById('longScore').textContent = l;
+        document.getElementById('neutralScore').textContent = neut;
+        document.getElementById('shortScore').textContent = s;
+
+        document.getElementById('biasLong').className = 'bias-card' + (l > s + 15 ? ' active-long' : '');
+        document.getElementById('biasShort').className = 'bias-card' + (s > l + 15 ? ' active-short' : '');
+        document.getElementById('biasNeutral').className = 'bias-card' + (Math.abs(l - s) < 15 ? ' active-neutral' : '');
+
+        const confidence = Math.abs(l - s);
+        document.getElementById('biasConfidence').textContent = confidence + '% conf';
+
+        if (confidence > 60 && !this.lastBiasTrigger) {
+            this.lastBiasTrigger = true;
+            const direction = l > s ? 'LONG' : 'SHORT';
+            this.addTrigger(direction, 'Direction Bias', confidence + '% confidence');
+            if (direction === 'LONG') this.stats.longSignals++; else this.stats.shortSignals++;
+            this.updateMemoryStats();
+        } else if (confidence < 40) { this.lastBiasTrigger = false; }
+    },
+
+    updateStateIndicators(a) {
+        const bbWidth = a.vol14 / (a.vol50 + 1e-10);
+        const isCompressed = bbWidth < 0.8;
+        const preCard = document.getElementById('statePre');
+        if (isCompressed) {
+            document.getElementById('preStatus').textContent = 'COMPRESSED';
+            document.getElementById('preStatus').style.color = 'var(--yellow)';
+            document.getElementById('preDetail').textContent = 'Coiling detected';
+            preCard.className = 'state-card active-yellow';
+            if (!this.preTriggered) { this.preTriggered = true; this.addTrigger('STATE', 'Pre-Formation', 'Compression pattern'); }
+        } else {
+            document.getElementById('preStatus').textContent = 'Scanning...';
+            document.getElementById('preStatus').style.color = '';
+            document.getElementById('preDetail').textContent = 'BBW: ' + bbWidth.toFixed(2);
+            preCard.className = 'state-card';
+            this.preTriggered = false;
+        }
+
+        const formCard = document.getElementById('stateForm');
+        const macdBuilding = Math.abs(a.macd) > a.atr * 0.5;
+        if (isCompressed && macdBuilding) {
+            document.getElementById('formStatus').textContent = a.macd > 0 ? 'BUILDING UP' : 'BUILDING DOWN';
+            document.getElementById('formStatus').style.color = a.macd > 0 ? 'var(--green)' : 'var(--red)';
+            document.getElementById('formDetail').textContent = 'MACD: ' + a.macd.toFixed(8);
+            formCard.className = 'state-card ' + (a.macd > 0 ? 'active-green' : 'active-red');
+        } else {
+            document.getElementById('formStatus').textContent = 'Waiting...';
+            document.getElementById('formStatus').style.color = '';
+            document.getElementById('formDetail').textContent = 'Awaiting compression';
+            formCard.className = 'state-card';
+        }
+
+        const actualCard = document.getElementById('stateActual');
+        const strongMove = Math.abs(a.returns) > 1.0;
+        if (strongMove) {
+            document.getElementById('actualStatus').textContent = a.returns > 0 ? 'MOMENTUM UP' : 'MOMENTUM DOWN';
+            document.getElementById('actualStatus').style.color = a.returns > 0 ? 'var(--green)' : 'var(--red)';
+            document.getElementById('actualDetail').textContent = a.returns.toFixed(2) + '% this candle';
+            actualCard.className = 'state-card ' + (a.returns > 0 ? 'active-green' : 'active-red');
+        } else {
+            document.getElementById('actualStatus').textContent = 'Monitoring';
+            document.getElementById('actualStatus').style.color = '';
+            document.getElementById('actualDetail').textContent = 'Return: ' + a.returns.toFixed(3) + '%';
+            actualCard.className = 'state-card';
+        }
+
+        const resCard = document.getElementById('stateResidual');
+        const rsiExtreme = a.rsi > 75 || a.rsi < 25;
+        if (rsiExtreme) {
+            const isHigh = a.rsi > 75;
+            document.getElementById('residualStatus').textContent = isHigh ? 'OVERBOUGHT' : 'OVERSOLD';
+            document.getElementById('residualStatus').style.color = isHigh ? 'var(--red)' : 'var(--green)';
+            document.getElementById('residualDetail').textContent = 'RSI: ' + a.rsi.toFixed(1);
+            resCard.className = 'state-card ' + (isHigh ? 'active-red' : 'active-green');
+        } else {
+            document.getElementById('residualStatus').textContent = 'Neutral';
+            document.getElementById('residualStatus').style.color = '';
+            document.getElementById('residualDetail').textContent = 'RSI: ' + a.rsi.toFixed(1);
+            resCard.className = 'state-card';
+        }
+    },
+
+    updateTargets(a) {
+        const volScore = Math.min(a.vol14 * 100, 5);
+        const momScore = Math.abs(a.roc5) / 2;
+
+        const p1 = Math.min(95, 30 + volScore * 10 + momScore * 5);
+        this.updateTargetCard('prob1pct', p1);
+        const p2 = Math.min(90, 10 + volScore * 8 + momScore * 4);
+        this.updateTargetCard('prob2pct', p2);
+        const p3 = Math.min(85, 5 + volScore * 6 + momScore * 3);
+        this.updateTargetCard('prob3pct', p3);
+
+        const p350 = Math.min(95, 20 + volScore * 12);
+        this.updateTargetCard('prob350pt', p350);
+        const p500 = Math.min(90, 12 + volScore * 10);
+        this.updateTargetCard('prob500pt', p500);
+        const p700 = Math.min(85, 8 + volScore * 8);
+        this.updateTargetCard('prob700pt', p700);
+        const p900 = Math.min(80, 5 + volScore * 6);
+        this.updateTargetCard('prob900pt', p900);
+        const p1000 = Math.min(75, 3 + volScore * 5);
+        this.updateTargetCard('prob1000pt', p1000);
+        const p1500 = Math.min(70, 2 + volScore * 4);
+        this.updateTargetCard('prob1500pt', p1500);
+    },
+
+    updateTargetCard(id, prob) {
+        const el = document.getElementById(id);
+        el.textContent = prob.toFixed(0) + '%';
+        el.className = 'target-prob ' + (prob > 50 ? 'up' : prob > 30 ? '' : 'down');
+    },
+
+    addTrigger(type, title, meta) {
+        const now = new Date();
+        const time = now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kuala_Lumpur' });
+        const trigger = { type, title, meta, time, ts: now.getTime() };
+        this.triggers.unshift(trigger);
+        this.stats.totalTriggers++;
+        if (this.triggers.length > 100) this.triggers.pop();
+        this.renderTrigger(trigger);
+        this.updateMemoryStats();
+        if (this.settings.soundAlerts) this.playSound();
+        if (this.settings.vibration && navigator.vibrate) navigator.vibrate(200);
+        if (type === 'LONG' || type === 'SHORT') this.notify(title, meta);
+    },
+
+    renderTrigger(trigger) {
+        const list = document.getElementById('triggersList');
+        const iconClass = trigger.type === 'LONG' ? 'long' : trigger.type === 'SHORT' ? 'short' : trigger.type === 'STATE' ? 'state' : 'target';
+        const icon = trigger.type === 'LONG' ? 'L' : trigger.type === 'SHORT' ? 'S' : trigger.type === 'STATE' ? 'S' : 'T';
+        const div = document.createElement('div');
+        div.className = 'trigger-item';
+        div.innerHTML = `<div class="trigger-icon ${iconClass}">${icon}</div><div class="trigger-content"><div class="trigger-title">${trigger.title}</div><div class="trigger-meta">${trigger.meta}</div></div><div class="trigger-time">${trigger.time}</div>`;
+        list.insertBefore(div, list.children[1]);
+        while (list.children.length > 20) list.removeChild(list.lastChild);
+    },
+
+    updateMemoryStats() {
+        document.getElementById('memTriggers').textContent = this.stats.totalTriggers;
+        document.getElementById('memLongs').textContent = this.stats.longSignals;
+        document.getElementById('memShorts').textContent = this.stats.shortSignals;
+    },
+
+    drawChart() {
+        const canvas = document.getElementById('miniChart');
+        const ctx = canvas.getContext('2d');
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width - 20;
+        canvas.height = rect.height - 20;
+        const w = canvas.width, h = canvas.height;
+        const prices = this.candles.map(c => c.price);
+        if (prices.length < 2) return;
+        const min = Math.min(...prices), max = Math.max(...prices);
+        const range = max - min || 1;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#22222c'; ctx.lineWidth = 0.5;
+        for (let i = 0; i < 5; i++) {
+            const y = h - (h / 4) * i;
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        const isUp = prices[prices.length - 1] >= prices[0];
+        ctx.strokeStyle = isUp ? '#00e5a0' : '#ff4d6d';
+        ctx.lineWidth = 2; ctx.beginPath();
+        prices.forEach((p, i) => {
+            const x = (i / (prices.length - 1)) * w;
+            const y = h - ((p - min) / range) * h * 0.8 - h * 0.1;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, isUp ? 'rgba(0,229,160,0.15)' : 'rgba(255,77,109,0.15)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad; ctx.fill();
+    },
+
+    loadSettings() {
+        try { const saved = localStorage.getItem('virgo_settings'); if (saved) this.settings = JSON.parse(saved); } catch (e) { }
+    },
+    saveSettings() { localStorage.setItem('virgo_settings', JSON.stringify(this.settings)); },
+    notify(title, body) { if ('Notification' in window && Notification.permission === 'granted') new Notification('VIRGO | ' + title, { body }); },
+    playSound() {
+        try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = 800; gain.gain.value = 0.1; osc.start(); osc.stop(ctx.currentTime + 0.1);
+        } catch (e) { }
+    },
+    showToast(message, type) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast ' + type; toast.textContent = message;
+        container.appendChild(toast); setTimeout(() => toast.remove(), 5000);
+    },
+    renderInitTime() {
+        const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kuala_Lumpur' });
+        document.getElementById('initTime').textContent = time;
+    }
+};
+
+// ============================================================
+// UI CONTROLLERS
+// ============================================================
+
+function switchTab(page, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page' + page.charAt(0).toUpperCase() + page.slice(1)).classList.add('active');
+    btn.classList.add('active');
+}
+
+function toggleSetting(toggle, key) {
+    toggle.classList.toggle('on');
+    VIRGO.settings[key] = toggle.classList.contains('on');
+    VIRGO.saveSettings();
+}
+
+function clearTriggers() {
+    document.getElementById('triggersList').innerHTML = `
+        <div class="trigger-item"><div class="trigger-icon state">V</div><div class="trigger-content"><div class="trigger-title">Triggers Cleared</div><div class="trigger-meta">Log reset</div></div><div class="trigger-time">--:--</div></div>`;
+    VIRGO.triggers = [];
+    VIRGO.stats = { longSignals: 0, shortSignals: 0, totalTriggers: 0 };
+    VIRGO.updateMemoryStats();
+}
+
+function exportTriggers() {
+    const data = VIRGO.triggers.map(t => ({ time: t.time, type: t.type, title: t.title, meta: t.meta }));
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'virgo_triggers_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    VIRGO.showToast('Triggers exported', 'success');
+}
+
+// Initialize
+VIRGO.init();
+    </script>
+</body>
+</html>
